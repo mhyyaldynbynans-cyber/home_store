@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  bool notificationEnabled = true;
 
   @override
   Widget build(BuildContext context) {
@@ -11,16 +18,25 @@ class SettingsScreen extends StatelessWidget {
         children: [
           ListTile(
             title: Text("Notifications"),
-            trailing: Icon(Icons.chevron_right),
-            onTap: () {},
+            trailing: Switch(
+              value: notificationEnabled,
+              onChanged: (value) {
+                setState(() {
+                  notificationEnabled = value;
+                });
+              },
+            ),
           ),
           ListTile(
             title: Text("Language"),
             trailing: PopupMenuButton<String>(
+              onSelected: (value) {
+                print(value);
+              },
               itemBuilder: (context) {
                 return [
-                  PopupMenuItem(value: 'English', child: Text('English')),
-                  PopupMenuItem(value: 'Arabic', child: Text('Arabic')),
+                  PopupMenuItem(value: 'en', child: Text('English')),
+                  PopupMenuItem(value: 'ar', child: Text('Arabic')),
                 ];
               },
             ),
